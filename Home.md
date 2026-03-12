@@ -75,20 +75,22 @@ newgrp docker
 <h3>3.2 สร้างไฟล์ <code>app.js</code></h3>
 <p>นี่คือตัว application จริงๆ เป็น HTTP server ที่รันบน port 3000</p>
 <pre><code class="language-bash">cat &gt; app.js &lt;&lt; 'EOF'
-#1. นำเข้า Module พื้นฐาน
+
+//1. นำเข้า Module พื้นฐาน
 const http = require('http');
 
-#2. สร้างตัว Server
+
+//2. สร้างตัว Server
 const server = http.createServer((req, res) =&gt; {
 
-  #3. กำหนด Header ของการตอบกลับ
+  //3. กำหนด Header ของการตอบกลับ
   res.writeHead(200, { 'Content-Type': 'text/plain' });
 
-  #4. ส่งข้อความออกไปหาผู้ใช้งาน
+  //4. ส่งข้อความออกไปหาผู้ใช้งาน
   res.end('Hello from Docker!\n');
 });
 
-#5. สั่งให้ Server รอรับการเชื่อมต่อ (Listen)
+//5. สั่งให้ Server รอรับการเชื่อมต่อ (Listen)
 server.listen(3000, () =&gt; {
   console.log('Server running on port 3000');
 });
@@ -107,9 +109,6 @@ EOF
 }
 EOF
 </code></pre>
-<blockquote>
-<p><code>"start": "node app.js"</code> คือคำสั่งที่จะรันตอนพิมพ์ <code>npm start</code></p>
-</blockquote>
 <h3>3.4 ตรวจสอบไฟล์ที่สร้าง</h3>
 <pre><code class="language-bash">ls -la
 </code></pre>
@@ -119,22 +118,22 @@ EOF
 <p>Dockerfile คือไฟล์ที่บอก Docker ว่าจะ build image ยังไง</p>
 <pre><code class="language-bash">cat &gt; Dockerfile &lt;&lt; 'EOF'
 
-#a. ใช้ Node.js official image เป็น base image
+//a. ใช้ Node.js official image เป็น base image
 FROM node:18
 
-#b. กำหนด working directory เป็น /app
+//b. กำหนด working directory เป็น /app
 WORKDIR /app
 
-#c. Copy source code ทั้งหมดเข้าไปใน /app
+//c. Copy source code ทั้งหมดเข้าไปใน /app
 COPY . .
 
-#d. ติดตั้ง dependencies
+//d. ติดตั้ง dependencies
 RUN npm install
 
-#e. เปิด port 3000
+//e. เปิด port 3000
 EXPOSE 3000
 
-#f. คำสั่ง default สำหรับรัน app
+//f. คำสั่ง default สำหรับรัน app
 CMD ["npm", "start"]
 EOF
 </code></pre>
