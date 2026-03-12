@@ -75,20 +75,20 @@ newgrp docker
 <h3>3.2 สร้างไฟล์ <code>app.js</code></h3>
 <p>นี่คือตัว application จริงๆ เป็น HTTP server ที่รันบน port 3000</p>
 <pre><code class="language-bash">cat &gt; app.js &lt;&lt; 'EOF'
-// 1. นำเข้า Module พื้นฐาน
+#1. นำเข้า Module พื้นฐาน
 const http = require('http');
 
-// 2. สร้างตัว Server
+#2. สร้างตัว Server
 const server = http.createServer((req, res) =&gt; {
 
-  // 3. กำหนด Header ของการตอบกลับ
+  #3. กำหนด Header ของการตอบกลับ
   res.writeHead(200, { 'Content-Type': 'text/plain' });
 
-  // 4. ส่งข้อความออกไปหาผู้ใช้งาน
+  #4. ส่งข้อความออกไปหาผู้ใช้งาน
   res.end('Hello from Docker!\n');
 });
 
-// 5. สั่งให้ Server รอรับการเชื่อมต่อ (Listen)
+#5. สั่งให้ Server รอรับการเชื่อมต่อ (Listen)
 server.listen(3000, () =&gt; {
   console.log('Server running on port 3000');
 });
