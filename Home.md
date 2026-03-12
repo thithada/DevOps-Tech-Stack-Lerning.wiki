@@ -228,7 +228,6 @@ docker stop <container_id>
 |---------|-------------|
 | `docker build -t myapp:v1 .` | Build image ชื่อ `myapp:v1` |
 | `docker images` | ดู image ทั้งหมด |
-| `docker run -p 3000:3000 myapp:v1` | รัน container และเปิด port 3000 |
 | `docker run -d -p 3000:3000 myapp:v1` | รัน container แบบ background |
 | `docker ps` | ดู container ที่กำลังรันอยู่ |
 | `docker stop <container_id>` | หยุด container |
