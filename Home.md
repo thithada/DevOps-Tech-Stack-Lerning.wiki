@@ -1,15 +1,6 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Docker Lab - Task 1</h1>
-<h2>Objective</h2>
-<p>สร้าง Dockerfile และ build Docker image โดยใช้ Node.js application</p>
-<hr>
-<h2>Prerequisites</h2>
-<ul>
-<li>Oracle VirtualBox installed</li>
-<li>Ubuntu Desktop 24.04 LTS ISO</li>
-</ul>
-<hr>
 <h2>Step 1: Create VM in VirtualBox</h2>
 <h3>1.1 ติดตั้ง VirtualBox</h3>
 <ul>
@@ -192,7 +183,7 @@ myapp        v1        xxxxxxxxxxxx   X seconds ago   XXX MB
  
 ### 6.1 รัน container
 ```bash
-docker run -p 3000:3000 myapp:v1
+docker run -d -p 3000:3000 myapp:v1
 ```
  
 ### อธิบายคำสั่ง
