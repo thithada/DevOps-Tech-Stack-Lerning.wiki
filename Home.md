@@ -151,6 +151,95 @@ RUN npm install | ติดตั้ง dependencies ตาม package.json
 EXPOSE 3000 | บอกว่า container ใช้ port 3000
 CMD ["npm", "start"] | คำสั่งที่รันตอน container เริ่มทำงาน
 
+### Project Structure
+```
+docker-app/
+├── Dockerfile
+├── package.json
+└── app.js
+```
+ 
+---
+ 
+## Step 5: Build Docker Image
+ 
+### 5.1 Build image
+```bash
+docker build -t myapp:v1 .
+```
+ 
+### อธิบายคำสั่ง
+| ส่วน | ความหมาย |
+|------|-----------|
+| `docker build` | คำสั่ง build image |
+| `-t myapp:v1` | ตั้งชื่อ (tag) image ว่า `myapp:v1` |
+| `.` | ใช้ Dockerfile ใน directory ปัจจุบัน |
+ 
+### 5.2 ตรวจสอบ image ที่ build แล้ว
+```bash
+docker images
+```
+ 
+ควรเห็น output แบบนี้:
+```
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+myapp        v1        xxxxxxxxxxxx   X seconds ago   XXX MB
+```
+ 
+---
+ 
+## Step 6: Run and Test
+ 
+### 6.1 รัน container
+```bash
+docker run -p 3000:3000 myapp:v1
+```
+ 
+### อธิบายคำสั่ง
+| ส่วน | ความหมาย |
+|------|-----------|
+| `docker run` | สั่งให้ Docker รัน container |
+| `-p 3000:3000` | เชื่อม port 3000 ของเครื่องเราเข้ากับ port 3000 ใน container |
+| `myapp:v1` | ชื่อ image ที่จะรัน |
+ 
+> **`-p [port เครื่องเรา]:[port ใน container]`**
+> ถ้าไม่ใส่ `-p` จะเข้าถึง app จาก browser ไม่ได้
+ 
+### 6.2 ทดสอบ
+เปิด Browser แล้วไปที่:
+```
+http://localhost:3000
+```
+ควรเห็น: **Hello from Docker!**
+ 
+### 6.3 คำสั่งเพิ่มเติม
+```bash
+# ดู container ที่กำลังรันอยู่
+docker ps
+ 
+# หยุด container (เอา container_id จาก docker ps)
+docker stop <container_id>
+ 
+# รันแบบ background (detached mode)
+docker run -d -p 3000:3000 myapp:v1
+```
+ 
+---
+ 
+## Command Summary
+ 
+| Command | Description |
+|---------|-------------|
+| `docker build -t myapp:v1 .` | Build image ชื่อ `myapp:v1` |
+| `docker images` | ดู image ทั้งหมด |
+| `docker run -p 3000:3000 myapp:v1` | รัน container และเปิด port 3000 |
+| `docker run -d -p 3000:3000 myapp:v1` | รัน container แบบ background |
+| `docker ps` | ดู container ที่กำลังรันอยู่ |
+| `docker stop <container_id>` | หยุด container |
+| `docker rm <container_id>` | ลบ container |
+| `docker rmi myapp:v1` | ลบ image |
+
+
 </body></html><!--EndFragment-->
 </body>
 </html>
