@@ -160,16 +160,6 @@ chmod +x ~/SSL-lab/replace-ssl.sh
 # รัน script
 ```
  
-รันสคริปต์:
- 
-```bash
-chmod +x ~/SSL-lab/replace-ssl.sh
-# ให้สิทธิ์รัน script ได้ (x = execute)
- 
-~/SSL-lab/replace-ssl.sh
-# รัน script
-```
- 
 ---
  
 ## Step 5: Task 2.2 — Ansible Playbook
