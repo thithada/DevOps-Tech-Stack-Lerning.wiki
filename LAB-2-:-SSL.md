@@ -99,7 +99,16 @@ sudo systemctl restart nginx
  
 ## Step 4: Task 2.1 — Bash Script
  
-สร้างไฟล์ `replace-ssl.sh`:
+สร้างไฟล์:
+ 
+```bash
+mkdir -p ~/SSL-lab
+# สร้าง folder SSL-lab
+ 
+nano ~/SSL-lab/replace-ssl.sh
+# สร้างไฟล์ script
+ 
+```
  
 ```bash
 #!/bin/bash
@@ -139,6 +148,16 @@ sudo systemctl restart nginx
 # restart Nginx เพื่อใช้ certificate ใหม่
  
 echo "=== SSL Certificate Replaced Successfully! ==="
+```
+
+ให้สิทธิ์และรันสคริปต์:
+ 
+```bash
+chmod +x ~/SSL-lab/replace-ssl.sh
+# ให้สิทธิ์รัน script ได้ (x = execute)
+ 
+~/SSL-lab/replace-ssl.sh
+# รัน script
 ```
  
 รันสคริปต์:
