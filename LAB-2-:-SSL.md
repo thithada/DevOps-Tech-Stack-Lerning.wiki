@@ -109,7 +109,8 @@ nano ~/SSL-lab/replace-ssl.sh
 # สร้างไฟล์ script
  
 ```
- 
+เปิดไฟล์ config เพื่อแก้ไข:
+
 ```bash
 #!/bin/bash
 # บอกว่าไฟล์นี้เป็น Bash script
@@ -164,7 +165,7 @@ chmod +x ~/SSL-lab/replace-ssl.sh
  
 ## Step 5: Task 2.2 — Ansible Playbook
  
-ติดตั้ง Ansible และสร้าง folder:
+ติดตั้ง Ansible, สร้าง folder และรัน Playbook:
  
 ```bash
 sudo apt install -y ansible
@@ -172,9 +173,12 @@ sudo apt install -y ansible
  
 mkdir ~/SSL-lab/ansible && cd ~/SSL-lab/ansible
 # สร้าง folder สำหรับเก็บ Ansible files
+
+nano ~/SSL-lab/ansible/replace-ssl.yml
+# สร้างไฟล์ playbook แล้ววางโค้ดด้านล่างลงไป
 ```
  
-สร้างไฟล์ `replace-ssl.yml`:
+เปิดไฟล์ config เพื่อแก้ไข:
  
 ```yaml
 ---
