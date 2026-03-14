@@ -94,7 +94,16 @@ sudo nginx -t
 sudo systemctl restart nginx
 # restart Nginx เพื่อใช้ config ใหม่
 ```
+
+อย่าลืมเปิด firewall
+
+```bash
+sudo ufw allow 80
+# port 80
  
+sudo ufw allow 443
+# port 443
+```
 ---
  
 ## Step 4: Task 2.1 — Bash Script
@@ -163,81 +172,75 @@ chmod +x ~/SSL-lab/replace-ssl.sh
  
 ---
  
-## Step 5: Task 2.2 — Ansible Playbook
+## Step 5: Task 2.2 — Certbot (Let's Encrypt)
  
-ติดตั้ง Ansible, สร้าง folder และรัน Playbook:
- 
-```bash
-sudo apt install -y ansible
-# ติดตั้ง Ansible
- 
-mkdir ~/SSL-lab/ansible && cd ~/SSL-lab/ansible
-# สร้าง folder สำหรับเก็บ Ansible files
-
-nano ~/SSL-lab/ansible/replace-ssl.yml
-# สร้างไฟล์ playbook แล้ววางโค้ดด้านล่างลงไป
-```
- 
-เปิดไฟล์ config เพื่อแก้ไข:
- 
-```yaml
----
-- name: Replace SSL Certificate
-  hosts: localhost
-  # รันบน localhost (เครื่องตัวเอง)
-  become: yes
-  # ใช้สิทธิ์ sudo
- 
-  vars:
-    key_path: /etc/ssl/private/nginx-selfsigned.key
-    crt_path: /etc/ssl/certs/nginx-selfsigned.crt
-    days: 365
-    # กำหนดตัวแปรที่ใช้ใน playbook
- 
-  tasks:
-    - name: Backup old certificate
-      copy:
-        src: "{{ crt_path }}"
-        dest: "{{ crt_path }}.bak"
-        remote_src: yes
-      # สำรอง certificate เก่าไว้
- 
-    - name: Backup old key
-      copy:
-        src: "{{ key_path }}"
-        dest: "{{ key_path }}.bak"
-        remote_src: yes
-      # สำรอง key เก่าไว้
- 
-    - name: Generate new SSL certificate
-      command: >
-        openssl req -x509 -nodes -days {{ days }} -newkey rsa:2048
-        -keyout {{ key_path }}
-        -out {{ crt_path }}
-        -subj "/C=TH/ST=Bangkok/L=Bangkok/O=MyOrg/CN=localhost"
-      # สร้าง certificate ใหม่ด้วย openssl
- 
-    - name: Test Nginx configuration
-      command: nginx -t
-      # ทดสอบ Nginx config
- 
-    - name: Restart Nginx
-      service:
-        name: nginx
-        state: restarted
-      # restart Nginx เพื่อใช้ certificate ใหม่
-```
- 
-รัน Ansible Playbook:
+### 1. ติดตั้ง System Dependencies
  
 ```bash
-ansible-playbook replace-ssl.yml
+sudo apt update
+sudo apt install python3 python3-dev python3-venv libaugeas-dev gcc
+# ติดตั้ง Python และ dependencies ที่ Certbot ต้องการ
 ```
  
-ผลลัพธ์ที่ควรเห็น:
+### 2. ลบ Certbot เวอร์ชันเก่า (ถ้ามี)
  
-| ค่า | ความหมาย |
-|---|---|
-| `ok=6` | Task สำเร็จทั้งหมด 6 task |
-| `changed=5` | มีการเปลี่ยนแปลง 5 อย่าง |
-| `failed=0` | ไม่มี error ✅ |
+```bash
+sudo apt-get remove certbot
+# ลบ certbot เก่าออกก่อน เพื่อป้องกัน conflict
+```
+ 
+### 3. สร้าง Python Virtual Environment
+ 
+```bash
+sudo python3 -m venv /opt/certbot/
+# สร้าง virtual environment สำหรับ certbot
+ 
+sudo /opt/certbot/bin/pip install --upgrade pip
+# อัพเดท pip ให้เป็นเวอร์ชันล่าสุด
+```
+ 
+### 4. ติดตั้ง Certbot
+ 
+```bash
+sudo /opt/certbot/bin/pip install certbot certbot-nginx
+# ติดตั้ง certbot และ plugin สำหรับ nginx
+```
+ 
+### 5. เตรียม Certbot Command
+ 
+```bash
+sudo ln -s /opt/certbot/bin/certbot /usr/local/bin/certbot
+# สร้าง symlink เพื่อให้รัน certbot ได้จากทุกที่
+```
+ 
+### 6. ขอ Certificate
+ 
+```bash
+sudo certbot --nginx
+# ขอ certificate และให้ certbot แก้ไข nginx config อัตโนมัติ
+```
+ 
+> หรือถ้าอยากแก้ nginx config เอง:
+> ```bash
+> sudo certbot certonly --nginx
+> ```
+ 
+### 7. ตั้งค่า Auto Renewal
+ 
+```bash
+echo "0 0,12 * * * root /opt/certbot/bin/python -c 'import random; import time; time.sleep(random.random() * 3600)' && sudo certbot renew -q" | sudo tee -a /etc/crontab > /dev/null
+# ตั้ง cron job ให้ renew certificate อัตโนมัติทุก 12 ชั่วโมง
+```
+ 
+### 8. ตรวจสอบผลลัพธ์
+ 
+เปิดเบราว์เซอร์แล้วเข้า `https://yourwebsite.com/` ควรเห็น 🔒 ที่ address bar
+ 
+### 9. อัพเดท Certbot (ทำทุกเดือน)
+ 
+```bash
+sudo /opt/certbot/bin/pip install --upgrade certbot certbot-nginx
+# อัพเดท certbot ให้เป็นเวอร์ชันล่าสุด
+```
+ 
+> ถ้าเกิด error ให้รัน `sudo rm -rf /opt/certbot` แล้วติดตั้งใหม่ตั้งแต่ต้น
