@@ -35,9 +35,8 @@
 </li>
 </ol>
 <blockquote>
-<p>⚠️ <strong>หมายเหตุ:</strong> จดจำ username/password ไว้ด้วย เพราะจะใช้บ่อย</p>
-</blockquote>
-<hr>
+<p>⚠️ <strong>หมายเหตุ:</strong> จดจำ username/password ไว้ด้วย เพราะจะใช้บ่อย</p></blockquote>
+<img width="1876" height="592" alt="image" src="https://github.com/user-attachments/assets/496e1086-a2e4-440e-b9f0-cdcf860db075" /><hr>
 <h2>Step 2: Install Docker</h2>
 <p>เปิด Terminal ใน Ubuntu แล้วรันคำสั่งทีละบรรทัด</p>
 <h3>2.1 อัปเดต package list</h3>
@@ -64,6 +63,8 @@ newgrp docker
 <pre><code class="language-bash">docker --version
 </code></pre>
 <p>ถ้าขึ้น <code>Docker version xx.xx.xx</code> แสดงว่าติดตั้งสำเร็จ ✅</p>
+<img width="1216" height="729" alt="image" src="https://github.com/user-attachments/assets/40cb2d4a-313d-49b1-9ae7-0977fa7bc253" />
+
 <hr>
 <h2>Step 3: Create Node.js App</h2>
 <h3>3.1 สร้างและเข้า folder</h3>
@@ -96,6 +97,8 @@ server.listen(3000, () =&gt; {
 });
 EOF
 </code></pre>
+<img width="1204" height="564" alt="image" src="https://github.com/user-attachments/assets/5e5bee50-b723-48cf-a5d6-3235ef7bb820" />
+
 <h3>3.3 สร้างไฟล์ <code>package.json</code></h3>
 <p>ไฟล์นี้บอกว่า app ชื่ออะไร ใช้ dependencies อะไร และรันด้วยคำสั่งอะไร</p>
 <pre><code class="language-bash">cat &gt; package.json &lt;&lt; 'EOF'
@@ -109,8 +112,11 @@ EOF
 }
 EOF
 </code></pre>
+<img width="1157" height="763" alt="image" src="https://github.com/user-attachments/assets/ba6dccea-205e-4c67-b636-16c8f51337ce" />
+
+
 <h3>3.4 ตรวจสอบไฟล์ที่สร้าง</h3>
-<pre><code class="language-bash">ls -la
+<pre><code class="language-bash">ls -la## # 
 </code></pre>
 <p>ควรเห็น <code>app.js</code> และ <code>package.json</code></p>
 <hr>
@@ -137,24 +143,7 @@ EXPOSE 3000
 CMD ["npm", "start"]
 EOF
 </code></pre>
-<h3>อธิบายแต่ละ Instruction</h3>
-
-Instruction | ความหมาย
--- | --
-FROM node:18 | ใช้ Node.js version 18 เป็น base image
-WORKDIR /app | กำหนดให้ทำงานใน directory /app
-COPY . . | Copy ไฟล์ทั้งหมดในโฟลเดอร์ปัจจุบันเข้าไปใน /app
-RUN npm install | ติดตั้ง dependencies ตาม package.json
-EXPOSE 3000 | บอกว่า container ใช้ port 3000
-CMD ["npm", "start"] | คำสั่งที่รันตอน container เริ่มทำงาน
-
-### Project Structure
-```
-docker-app/
-├── Dockerfile
-├── package.json
-└── app.js
-```
+<img width="1156" height="723" alt="image" src="https://github.com/user-attachments/assets/d38616f5-3abc-424d-a78a-0d6cc9fd11af" />
  
 ---
  
@@ -165,23 +154,23 @@ docker-app/
 docker build -t myapp:v1 .
 ```
  
+<img width="1158" height="736" alt="image" src="https://github.com/user-attachments/assets/5a2fda09-bf5e-4728-aec8-3832b929b9ae" />
+
 ### อธิบายคำสั่ง
 | ส่วน | ความหมาย |
 |------|-----------|
 | `docker build` | คำสั่ง build image |
 | `-t myapp:v1` | ตั้งชื่อ (tag) image ว่า `myapp:v1` |
 | `.` | ใช้ Dockerfile ใน directory ปัจจุบัน |
+
+
  
 ### 5.2 ตรวจสอบ image ที่ build แล้ว
 ```bash
 docker images
 ```
  
-ควรเห็น output แบบนี้:
-```
-REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
-myapp        v1        xxxxxxxxxxxx   X seconds ago   XXX MB
-```
+<img width="1158" height="725" alt="image" src="https://github.com/user-attachments/assets/2ae525f9-c253-478e-b5a6-276ec2858636" />
  
 ---
  
@@ -192,6 +181,8 @@ myapp        v1        xxxxxxxxxxxx   X seconds ago   XXX MB
 docker run -d -p 3000:3000 myapp:v1
 ```
  
+<img width="1154" height="582" alt="image" src="https://github.com/user-attachments/assets/659afb2e-6b62-4989-8f22-7e78cd329676" />
+
 ### อธิบายคำสั่ง
 | ส่วน | ความหมาย |
 |------|-----------|
@@ -207,8 +198,9 @@ docker run -d -p 3000:3000 myapp:v1
 ```
 http://localhost:3000
 ```
-ควรเห็น: **Hello from Docker!**
  
+<img width="1057" height="478" alt="image" src="https://github.com/user-attachments/assets/7beb10a0-824b-404a-a0a9-fe0a3d0b6a88" />
+
 ### 6.3 คำสั่งเพิ่มเติม
 ```bash
 # ดู container ที่กำลังรันอยู่
@@ -218,20 +210,7 @@ docker ps
 docker stop <container_id>
  
 ```
- 
----
- 
-## Command Summary
- 
-| Command | Description |
-|---------|-------------|
-| `docker build -t myapp:v1 .` | Build image ชื่อ `myapp:v1` |
-| `docker images` | ดู image ทั้งหมด |
-| `docker run -d -p 3000:3000 myapp:v1` | รัน container แบบ background |
-| `docker ps` | ดู container ที่กำลังรันอยู่ |
-| `docker stop <container_id>` | หยุด container |
-| `docker rm <container_id>` | ลบ container |
-| `docker rmi myapp:v1` | ลบ image |
+<img width="1148" height="720" alt="image" src="https://github.com/user-attachments/assets/ffa6ad8c-fbb1-4eb6-a3d2-9eed277284a9" />
 
 
 </body></html><!--EndFragment-->
