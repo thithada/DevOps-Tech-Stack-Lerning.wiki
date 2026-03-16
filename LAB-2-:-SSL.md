@@ -19,6 +19,8 @@ sudo systemctl status nginx
 # ตรวจสอบว่า Nginx ทำงานอยู่ (ควรเห็น active running)
 ```
  
+<img width="1138" height="715" alt="image" src="https://github.com/user-attachments/assets/8ca5d9c6-1fc4-447c-9712-8f189aa811cd" />
+
 ---
  
 ## Step 2: สร้าง Self-signed SSL Certificate
@@ -28,6 +30,8 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout /etc/ssl/private/nginx-selfsigned.key \
   -out /etc/ssl/certs/nginx-selfsigned.crt
 ```
+<img width="1141" height="701" alt="image" src="https://github.com/user-attachments/assets/78d710be-7f8d-4624-b603-01d881d37057" />
+
  
 | Option | ความหมาย |
 |---|---|
@@ -38,7 +42,15 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 | `-newkey rsa:2048` | สร้าง private key แบบ RSA ขนาด 2048 bit |
 | `-keyout` | เก็บ private key ไว้ที่นี่ |
 | `-out` | เก็บ certificate ไว้ที่นี่ |
+
+เช็ค SSL Certificate หมดอายุ
  
+```bash
+echo | openssl s_client -connect localhost:443 2>/dev/null | openssl x509 -noout -dates
+```
+ 
+<img width="871" height="88" alt="image" src="https://github.com/user-attachments/assets/fafd1492-c609-40cc-a0cf-ef530ffb6105" />
+
 ---
  
 ## Step 3: ตั้งค่า Nginx ให้ใช้ SSL
@@ -85,6 +97,8 @@ server {
 }
 ```
  
+<img width="1155" height="718" alt="image" src="https://github.com/user-attachments/assets/d4b764da-de93-4ae9-b5b5-cd767435be11" />
+
 ทดสอบและ restart Nginx:
  
 ```bash
@@ -94,6 +108,7 @@ sudo nginx -t
 sudo systemctl restart nginx
 # restart Nginx เพื่อใช้ config ใหม่
 ```
+<img width="1158" height="711" alt="image" src="https://github.com/user-attachments/assets/b7ebf151-2d5e-4b9e-b5fa-052faa49be76" />
 
 อย่าลืมเปิด firewall
 
@@ -159,6 +174,8 @@ sudo systemctl restart nginx
  
 echo "=== SSL Certificate Replaced Successfully! ==="
 ```
+<img width="1141" height="645" alt="image" src="https://github.com/user-attachments/assets/db492733-ef5e-4378-a9d1-72f5adee64e3" />
+
 
 ให้สิทธิ์และรันสคริปต์:
  
@@ -170,9 +187,13 @@ chmod +x ~/SSL-lab/replace-ssl.sh
 # รัน script
 ```
  
+<img width="873" height="458" alt="image" src="https://github.com/user-attachments/assets/462b26ee-1211-4cb5-99da-3809815379d5" />
 ---
  
 ## Step 5: Task 2.2 — Certbot (Let's Encrypt)
+
+set domain
+<img width="634" height="553" alt="image" src="https://github.com/user-attachments/assets/cbf9c8a1-5b7b-47f5-a9bf-7bfb3a5e3559" />
  
 ### 1. ติดตั้ง System Dependencies
  
@@ -219,28 +240,15 @@ sudo ln -s /opt/certbot/bin/certbot /usr/local/bin/certbot
 sudo certbot --nginx
 # ขอ certificate และให้ certbot แก้ไข nginx config อัตโนมัติ
 ```
+<img width="828" height="642" alt="image" src="https://github.com/user-attachments/assets/f162dca2-7821-4bbd-b79e-acc77a1be30a" />
+
  
-> หรือถ้าอยากแก้ nginx config เอง:
-> ```bash
-> sudo certbot certonly --nginx
-> ```
- 
-### 7. ตั้งค่า Auto Renewal
- 
-```bash
-echo "0 0,12 * * * root /opt/certbot/bin/python -c 'import random; import time; time.sleep(random.random() * 3600)' && sudo certbot renew -q" | sudo tee -a /etc/crontab > /dev/null
-# ตั้ง cron job ให้ renew certificate อัตโนมัติทุก 12 ชั่วโมง
-```
- 
-### 8. ตรวจสอบผลลัพธ์
+### 7. ตรวจสอบผลลัพธ์
  
 เปิดเบราว์เซอร์แล้วเข้า `https://yourwebsite.com/` ควรเห็น 🔒 ที่ address bar
  
-### 9. อัพเดท Certbot (ทำทุกเดือน)
- 
-```bash
-sudo /opt/certbot/bin/pip install --upgrade certbot certbot-nginx
-# อัพเดท certbot ให้เป็นเวอร์ชันล่าสุด
-```
+<img width="898" height="186" alt="image" src="https://github.com/user-attachments/assets/198468ec-ed14-49cf-bea7-15687ddb63a6" />
+
  
 > ถ้าเกิด error ให้รัน `sudo rm -rf /opt/certbot` แล้วติดตั้งใหม่ตั้งแต่ต้น
+ข้อมูลจาก website : https://certbot.eff.org/
